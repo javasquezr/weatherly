@@ -1,0 +1,96 @@
+.app-container {
+  min-height: 100vh;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  .app-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: white;
+
+    .app-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      font-size: 3rem;
+      font-weight: 300;
+      margin-bottom: 0.5rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+
+      mat-icon {
+        font-size: 3rem;
+        width: 3rem;
+        height: 3rem;
+        color: #ffd700;
+      }
+    }
+
+    .app-subtitle {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+  }
+
+  .app-content {
+    .error-container {
+      margin-bottom: 2rem;
+
+      .error-card {
+        background: #ffebee;
+        color: #c62828;
+
+        mat-card-content {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          padding: 1rem;
+
+          mat-icon {
+            font-size: 2rem;
+            width: 2rem;
+            height: 2rem;
+          }
+        }
+      }
+    }
+
+    .loading-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 2rem;
+      color: white;
+
+      p {
+        margin-top: 1rem;
+        font-size: 1.1rem;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    padding: 1rem;
+
+    .app-header {
+      .app-title {
+        font-size: 2rem;
+
+        mat-icon {
+          font-size: 2rem;
+          width: 2rem;
+          height: 2rem;
+        }
+      }
+
+      .app-subtitle {
+        font-size: 1rem;
+      }
+    }
+  }
+}
+

@@ -1,0 +1,56 @@
+<div class="weather-forecast-container" *ngIf="forecastData && dailyForecast.length">
+  <h2 class="forecast-title">
+    <mat-icon>calendar_today</mat-icon>
+    Pronóstico extendido (5 días)
+  </h2>
+
+  <div class="forecast-list">
+    <mat-card
+      *ngFor="let item of dailyForecast"
+      class="forecast-card fade-in">
+      <mat-card-content>
+        <div class="forecast-day">
+          <div class="day-info">
+            <span class="day-name">{{ item.dt * 1000 | weatherDate: 'long' }}</span>
+            <span class="day-time">{{ item.dt * 1000 | weatherDate: 'time' }}</span>
+          </div>
+
+          <div class="forecast-weather">
+            <img
+              [src]="getWeatherIconUrl(item.weather[0].icon)"
+              [alt]="getDescription(item)"
+              class="forecast-icon">
+            <div class="forecast-temp">
+              <span class="temp-main">{{ getTemperature(item) | temperature }}</span>
+              <div class="temp-range">
+                <span class="temp-min">{{ getMinTemperature(item) | temperature }}</span>
+                <span class="temp-separator">/</span>
+                <span class="temp-max">{{ getMaxTemperature(item) | temperature }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="forecast-details">
+            <div class="detail-item">
+              <mat-icon>water_drop</mat-icon>
+              <span>{{ item.main.humidity }}%</span>
+            </div>
+            <div class="detail-item">
+              <mat-icon>air</mat-icon>
+              <span>{{ item.wind.speed }} m/s</span>
+            </div>
+            <div class="detail-item">
+              <mat-icon>cloud</mat-icon>
+              <span>{{ item.clouds.all }}%</span>
+            </div>
+          </div>
+
+          <div class="forecast-description">
+            {{ getDescription(item) | titlecase }}
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+

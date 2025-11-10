@@ -1,0 +1,76 @@
+<mat-card class="weather-card fade-in" *ngIf="weatherData">
+  <mat-card-header>
+    <mat-card-title>
+      <mat-icon>location_city</mat-icon>
+      {{ weatherData.name }}, {{ weatherData.sys.country }}
+    </mat-card-title>
+    <mat-card-subtitle>
+      {{ weatherData.weather[0].description | titlecase }}
+    </mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <div class="weather-main">
+      <div class="temperature-section">
+        <img
+          [src]="getWeatherIconUrl()"
+          [alt]="getWeatherDescription()"
+          class="weather-icon">
+        <div class="temperature">
+          <span class="temp-value">{{ getTemperature() | temperature }}</span>
+          <span class="feels-like">
+            Sensación: {{ getFeelsLike() | temperature }}
+          </span>
+        </div>
+      </div>
+
+      <div class="temp-range">
+        <span class="temp-min">
+          <mat-icon>arrow_downward</mat-icon>
+          {{ getMinTemperature() | temperature }}
+        </span>
+        <span class="temp-max">
+          <mat-icon>arrow_upward</mat-icon>
+          {{ getMaxTemperature() | temperature }}
+        </span>
+      </div>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <div class="weather-details">
+      <div class="detail-item">
+        <mat-icon>water_drop</mat-icon>
+        <div class="detail-content">
+          <span class="detail-label">Humedad</span>
+          <span class="detail-value">{{ getHumidity() }}%</span>
+        </div>
+      </div>
+
+      <div class="detail-item">
+        <mat-icon>air</mat-icon>
+        <div class="detail-content">
+          <span class="detail-label">Viento</span>
+          <span class="detail-value">{{ getWindSpeed() }} m/s</span>
+        </div>
+      </div>
+
+      <div class="detail-item">
+        <mat-icon>compress</mat-icon>
+        <div class="detail-content">
+          <span class="detail-label">Presión</span>
+          <span class="detail-value">{{ getPressure() }} hPa</span>
+        </div>
+      </div>
+
+      <div class="detail-item">
+        <mat-icon>visibility</mat-icon>
+        <div class="detail-content">
+          <span class="detail-label">Visibilidad</span>
+          <span class="detail-value">{{ getVisibility() }} km</span>
+        </div>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>
+

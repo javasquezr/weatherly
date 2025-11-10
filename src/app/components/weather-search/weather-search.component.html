@@ -1,0 +1,58 @@
+<div class="weather-search-container">
+  <div class="search-box">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Buscar ciudad</mat-label>
+      <input
+        matInput
+        [formControl]="searchControl"
+        placeholder="Ej: Madrid, Barcelona, Londres..."
+        (keyup.enter)="searchWeather(searchControl.value || '')">
+      <mat-icon matPrefix>search</mat-icon>
+      <button
+        *ngIf="searchControl.value"
+        mat-icon-button
+        matSuffix
+        (click)="clearSearch()"
+        aria-label="Limpiar">
+        <mat-icon>clear</mat-icon>
+      </button>
+    </mat-form-field>
+
+    <button
+      mat-raised-button
+      color="primary"
+      (click)="onUseLocation()"
+      class="location-button">
+      <mat-icon>my_location</mat-icon>
+      Mi ubicación
+    </button>
+  </div>
+
+  <!-- Mensaje de error -->
+  <div *ngIf="errorMessage" class="error-message">
+    <mat-icon>error</mat-icon>
+    <span>{{ errorMessage }}</span>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading">
+    <mat-spinner diameter="30"></mat-spinner>
+    <span>Buscando...</span>
+  </div>
+
+  <!-- Búsquedas recientes -->
+  <div class="recent-searches" *ngIf="(recentSearches$ | async)?.length">
+    <h3>Búsquedas recientes</h3>
+    <div class="recent-cities">
+      <button
+        *ngFor="let city of recentSearches$ | async"
+        mat-stroked-button
+        (click)="selectRecentCity(city)"
+        class="recent-city-button">
+        <mat-icon>location_city</mat-icon>
+        {{ city.name }}, {{ city.country }}
+      </button>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,47 @@
+<div class="app-container">
+  <div class="app-header">
+    <h1 class="app-title">
+      <mat-icon>wb_sunny</mat-icon>
+      Weatherly
+    </h1>
+    <p class="app-subtitle">Consulta el clima en tiempo real</p>
+  </div>
+
+  <div class="app-content">
+    <!-- Buscador -->
+    <app-weather-search
+      (weatherSelected)="onWeatherSelected($event)"
+      (useLocation)="onUseLocation()">
+    </app-weather-search>
+
+    <!-- Mensaje de error global -->
+    <div *ngIf="errorMessage && !currentWeather" class="error-container">
+      <mat-card class="error-card">
+        <mat-card-content>
+          <mat-icon color="warn">error</mat-icon>
+          <span>{{ errorMessage }}</span>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="isLoading" class="loading-container">
+      <mat-spinner></mat-spinner>
+      <p>Cargando información del clima...</p>
+    </div>
+
+    <!-- Clima actual -->
+    <app-weather-card
+      *ngIf="currentWeather && !isLoading"
+      [weatherData]="currentWeather">
+    </app-weather-card>
+
+    <!-- Pronóstico extendido -->
+    <app-weather-forecast
+      *ngIf="forecast && !isLoading"
+      [forecastData]="forecast"
+      [cityName]="currentWeather?.name || ''">
+    </app-weather-forecast>
+  </div>
+</div>
+
